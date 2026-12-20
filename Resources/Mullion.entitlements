@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	No entitlements at all, with the hardened runtime on.
+
+	Mullion is not sandboxed: the App Sandbox stops the Accessibility calls that move another app's
+	windows (they fail with kAXErrorCannotComplete, -25204, even with Accessibility granted), and
+	moving windows is the whole app. So the no-network promise rests on the code: there is no
+	networking code, and scripts/audit.sh fails the build if any appears in the source or the binary.
+	No camera, microphone, contacts, location, Apple Events or file access exceptions either.
+	audit.sh also fails the build if the signed app carries any entitlement.
+-->
+<dict/>
+</plist>
