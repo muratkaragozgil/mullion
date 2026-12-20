@@ -7,6 +7,8 @@ final class AppStatus: ObservableObject {
     @Published var accessibilityGranted = false
     /// Actions whose shortcut another app already holds.
     @Published var takenShortcuts: [Action] = []
+    /// Whether the menu bar icon is shown (the user can also ⌘-drag it away).
+    @Published var menuBarIconVisible = true
 }
 
 @MainActor
@@ -100,5 +102,9 @@ final class AppController {
 
     func openSettings() {
         settingsWindow.show(app: self)
+    }
+
+    func setMenuBarIconVisible(_ visible: Bool) {
+        statusItem?.isVisible = visible
     }
 }

@@ -114,6 +114,10 @@ struct GeneralPane: View {
                 if let loginNote {
                     Text(loginNote).font(.caption).foregroundStyle(.secondary)
                 }
+                Toggle("Show Mullion in the menu bar", isOn: Binding(get: { status.menuBarIconVisible }, set: { app.setMenuBarIconVisible($0) }))
+            } footer: {
+                Text("With the icon hidden, the shortcuts keep working. To come back here, open Mullion again from Spotlight, Raycast or the Applications folder. You can also ⌘-drag the icon out of the menu bar.")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

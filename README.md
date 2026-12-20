@@ -57,7 +57,7 @@ you type.
 | **Displays** | Move to the next or previous display, keeping the window's place: a left half stays a left half |
 | **Restore** | Back to where the window was before Mullion first moved it, however many moves ago |
 | **Gaps** | 0 to 24 points between windows and around the screen's edges |
-| **Menu bar** | Every action with its shortcut and a picture of where it puts the window. Choosing one acts on the window in front |
+| **Menu bar** | Every action with its shortcut and a picture of where it puts the window. Choosing one acts on the window in front. Hide the icon in Settings (or ⌘-drag it away) and the shortcuts keep working |
 | **Conflicts** | Shows which of its shortcuts another app (Raycast, Rectangle, Magnet…) already holds |
 
 ### Shortcuts

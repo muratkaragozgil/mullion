@@ -8,15 +8,30 @@ final class StatusItemController: NSObject, NSMenuDelegate {
     private unowned let app: AppController
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let menu = NSMenu()
+    private var visibility: NSKeyValueObservation?
 
     init(app: AppController) {
         self.app = app
         super.init()
-        item.button?.image = NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: "Mullion")
-        item.button?.image?.isTemplate = true
+        // The name lets macOS remember where the icon sits and whether it is shown; removalAllowed
+        // lets the user ⌘-drag it out of the menu bar.
+        item.autosaveName = "Mullion"
+        item.behavior = .removalAllowed
+        item.button?.image = MenuBarIcon.image
         menu.delegate = self
         item.menu = menu
+        visibility = item.observe(\.isVisible, options: [.initial, .new]) { [weak app] item, _ in
+            let visible = item.isVisible
+            DispatchQueue.main.async { MainActor.assumeIsolated { app?.status.menuBarIconVisible = visible } }
+        }
         refresh()
+    }
+
+    /// Shows or hides the icon. With it hidden the shortcuts still work, and opening Mullion again
+    /// brings up its settings.
+    var isVisible: Bool {
+        get { item.isVisible }
+        set { item.isVisible = newValue }
     }
 
     func refresh() {
@@ -83,6 +98,27 @@ final class StatusItemController: NSObject, NSMenuDelegate {
 
     @objc private func openSettings() { app.openSettings() }
     @objc private func quit() { NSApp.terminate(nil) }
+}
+
+/// The menu bar icon: Mullion's app icon in one colour. The tall pane is filled, the two beside it
+/// are outlined. Drawn in code on a 0.25 pt grid so it stays sharp at 2×.
+enum MenuBarIcon {
+    static let image: NSImage = {
+        let image = NSImage(size: NSSize(width: 20, height: 16), flipped: false) { _ in
+            NSColor.black.setFill()
+            NSBezierPath(roundedRect: NSRect(x: 1, y: 1, width: 8.5, height: 14), xRadius: 2.5, yRadius: 2.5).fill()
+            for y: CGFloat in [8.75, 1] {
+                let pane = NSBezierPath(roundedRect: NSRect(x: 11, y: y, width: 8, height: 6.25), xRadius: 2.25, yRadius: 2.25)
+                pane.append(NSBezierPath(roundedRect: NSRect(x: 12.5, y: y + 1.5, width: 5, height: 3.25), xRadius: 0.75, yRadius: 0.75))
+                pane.windingRule = .evenOdd
+                pane.fill()
+            }
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "Mullion"
+        return image
+    }()
 }
 
 /// A small picture of where an action puts the window, drawn from the same layout code that moves
