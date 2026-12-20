@@ -36,9 +36,10 @@ final class AppController {
             self?.registerHotKeys()
             self?.statusItem?.refresh()
         }
+        // Read the permission before the menu bar icon is drawn: the icon looks disabled without it.
+        status.accessibilityGranted = AccessibilityPermission.isGranted
         statusItem = StatusItemController(app: self)
 
-        status.accessibilityGranted = AccessibilityPermission.isGranted
         if !status.accessibilityGranted {
             AccessibilityPermission.request()
             openSettings()
